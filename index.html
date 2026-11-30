@@ -401,8 +401,8 @@ function table(list,sex,title){
   <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh">가정 연계<small class="p">어려움</small></th><th>분리·동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
-const INT=[2,1.5,1,.5];
-/* 지도 점수 = 학습(횟수×강도) + 생활(횟수×강도×1.5, 가정 연계 어려움이면 한 번 더 ×1.5). 횟수 0회 1·1~2회 2·3~4회 3·5회 이상 5, 강도 도2·레1.5·미1·파0.5 */
+const INT=[2,1.5,1,.4];
+/* 지도 점수 = 학습(횟수×강도) + 생활(횟수×강도×1.5, 가정 연계 어려움이면 한 번 더 ×1.5). 횟수 0회 1·1~2회 2·3~4회 3·5회 이상 5, 강도 도2·레1.5·미1·파0.4 */
 const SCW=[1,2,3,5],cw=(w,st)=>has(w)?SCW[+w]:has(st)?1:0;
 const score=s=>{if(!s||s.out)return 0;const a=cw(s.lwk,s.lstg)*(has(s.lstg)?INT[+s.lstg]:1),b=cw(s.wk,s.stg)*(has(s.stg)?INT[+s.stg]:1)*(s.home?1.5:1)*1.5;return a+b};
 const fmtSc=x=>String(Math.round(x*10)/10);

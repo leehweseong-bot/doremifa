@@ -193,7 +193,7 @@ button.pt{min-height:30px;cursor:pointer}
 .jb.jf:hover{filter:brightness(.96)}
 .ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
 .grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
-.grid td small.scr{display:block;font-size:11px;font-weight:700;color:light-dark(#6a3fb5,#c3a6f5);line-height:1;margin-top:1px}
+.grid td:has(>small.scr){position:relative}.grid td small.scr{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:700;color:light-dark(#6a3fb5,#c3a6f5);line-height:1;pointer-events:none}
 .sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
 .lists h3{display:flex;align-items:center;flex-wrap:wrap}
 .ovg.rkg{grid-auto-columns:minmax(300px,1fr)}

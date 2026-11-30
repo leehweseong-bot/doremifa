@@ -194,7 +194,7 @@ button.pt{min-height:30px;cursor:pointer}
 .jb.jf:hover{filter:brightness(.96)}
 .ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
 .grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
-.grid td:has(>small.scr){position:relative}.grid td small.scr{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:700;color:light-dark(#6a3fb5,#c3a6f5);line-height:1;pointer-events:none}
+.grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
 .sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
 .lists h3{display:flex;align-items:center;flex-wrap:wrap}
 .ovg.rkg{grid-auto-columns:minmax(300px,1fr)}
@@ -365,7 +365,7 @@ function pairCell(s){const B=byId(),L=pairsOf(s.id).map(x=>({t:x.t,st:B[x.o]})).
 function cells(s,sex){
   const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['현재반','번호','이름','성별','학습','생활','분리·동반','+1','전출','가정'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
   return L(0,'c',`<input data-f="cls" value="${esc(s?v('cls'):myCls())}" aria-label="현재반">`)+
-    L(1,'c',`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">${s&&S.set.sort==='score'?`<small class="scr" title="지도 점수">${fmtSc(score(s))}</small>`:''}`)+
+    L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도 점수">${fmtSc(score(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
     L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름 입력"'}>`)+
     L(3,'c',`<select data-f="sex" aria-label="성별">${opts([['','-'],['M','남'],['F','여']],s?v('sex'):sex)}</select>`)+
     L(4,'c lf',s?`<button class="jb${jf(s.lstg,s.lwk)}" data-jm="learn" data-jid="${s.id}" aria-label="${esc(s.name)} 학습${has(s.lwk)?' 주당 '+WK[+s.lwk]:''}">${has(s.lstg)?SG(+s.lstg):''}</button>`:'')+
@@ -377,7 +377,7 @@ function cells(s,sex){
 }
 function table(list,sex,title){
   return `<div><h3 class="${sex}">${title}<span>${list.length}명</span>${sortSeg('sort')}</h3><table class="grid"><colgroup><col style="width:2.6em"><col style="width:2.4em"><col style="width:4.4em"><col style="width:2.8em"><col style="width:3.1em"><col style="width:3.1em"><col style="width:3.3em"><col><col style="width:2.4em"><col style="width:2.4em"><col style="width:30px"></colgroup>
-  <thead><tr><th>학반</th><th>번호</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh">가정 연계<small class="p">어려움</small></th><th>분리·동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
+  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh">가정 연계<small class="p">어려움</small></th><th>분리·동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
 const INT=[2,1.5,1,.5];

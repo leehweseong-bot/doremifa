@@ -195,7 +195,7 @@ button.pt{min-height:30px;cursor:pointer}
 .ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
 .grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
 .grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
-.sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
+.sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.ovbar .sseg{margin-left:0;font-size:inherit}.ovbar .sseg button{min-height:38px;padding:0 18px;font-size:inherit}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
 .lists h3{display:flex;align-items:center;flex-wrap:wrap}
 
 .ovs.rks{grid-template-columns:1.8em 6.4em 1.6em 1.6em 2.8em 1.4em 1.9em 2.8em}
@@ -603,13 +603,13 @@ function renderOv(){
   const mine=ovSel!=null?new Map(pairsOf(ovSel).map(x=>[x.o,x.t])):new Map();
   const marks=id=>{const L=pairsOf(id);const n1=L.filter(x=>x.t==='sep').length,n2=L.length-n1;return (n1?`<em class="sep">분${n1>1?n1:''}</em>`:'')+(n2?`<em class="tog">동${n2>1?n2:''}</em>`:'')};
   const sel=ovSel!=null?B[ovSel]:null;
-  const bar=`<div class="ovbar"><div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div>
-    <span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> 선택됨 — ${ovType==='sep'?'떼어 놓을':'함께 둘'} 학생을 누르세요. 한 번 더 누르면 풀려요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생을 누른 뒤, 분리하거나 동반할 학생을 누르세요.'}</span><span class="ovn">조건 ${S.pairs.length}개</span></div>`;
+  const bar=`<div class="ovbar">${sortSeg('ovsort')}<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div>
+    <span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span></div>`;
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u class="xu">${s.home?'<em class="xh">가</em>':''}${s.plus&&!s.out?'<em class="xp">+1</em>':''}${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 고치기">고치기</button></div>`).join('')}</div></section>`};
-  $('#ov').innerHTML=bar.replace('<span class="ovn">',sortSeg('ovsort')+'<span class="ovn">')+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
+  $('#ov').innerHTML=bar+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
-/* 학생 정보 고치기 창 (준비 · 지도순) */
+/* 학생 정보 수정 창 (준비 · 지도순) */
 let edId=null;
 function edOpen(id){edId=id;$('#edlg').hidden=false;edRender()}
 function edClose(){$('#edlg').hidden=true;edId=null;renderOv()}

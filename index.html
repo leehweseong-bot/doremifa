@@ -195,7 +195,7 @@ button.pt{min-height:30px;cursor:pointer}
 .ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
 .grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
 .grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
-.sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.ovctl{display:inline-flex;gap:8px;align-items:center;margin-left:18px;vertical-align:middle}.ovctl .seg{padding:2px}.ovctl .seg button,.ovctl .sseg button{min-height:30px;padding:0 12px;font-size:14px}.ovctl .sseg{margin-left:0}
+.sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.ovctl{display:inline-flex;gap:8px;align-items:center;margin-left:18px;vertical-align:middle;flex-wrap:wrap}.ovctl .ovmsg{flex:none;font-size:14px;margin-left:4px}.ovctl .ovx{min-height:26px;font-size:12px;padding:0 8px;margin-left:6px}.ovctl .seg{padding:2px}.ovctl .seg button,.ovctl .sseg button{min-height:30px;padding:0 12px;font-size:14px}.ovctl .sseg{margin-left:0}
 #prep .bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-start}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
 .lists h3{display:flex;align-items:center;flex-wrap:wrap}
 
@@ -604,9 +604,8 @@ function renderOv(){
   const mine=ovSel!=null?new Map(pairsOf(ovSel).map(x=>[x.o,x.t])):new Map();
   const marks=id=>{const L=pairsOf(id);const n1=L.filter(x=>x.t==='sep').length,n2=L.length-n1;return (n1?`<em class="sep">분${n1>1?n1:''}</em>`:'')+(n2?`<em class="tog">동${n2>1?n2:''}</em>`:'')};
   const sel=ovSel!=null?B[ovSel]:null;
-  $('#ovctl').innerHTML=sortSeg('ovsort')+`<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div>`;
-  const bar=`<div class="ovbar">
-    <span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span></div>`;
+  $('#ovctl').innerHTML=sortSeg('ovsort')+`<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div><span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span>`;
+  const bar='';
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u class="xu">${s.home?'<em class="xh">가</em>':''}${s.plus&&!s.out?'<em class="xp">+1</em>':''}${marks(s.id)}</u></button>`).join('')}</div></section>`};
   const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
   $('#ov').innerHTML=bar+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
@@ -682,7 +681,7 @@ $('#xres').addEventListener('click',downloadResult);
 $('#xup').addEventListener('click',upOpen);
 $('#xout').addEventListener('click',exportClass);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-my]');if(!b)return;S.set.my=b.dataset.my;save();setTab('list')});
-$('#ovctl').addEventListener('click',e=>{const t=e.target.closest('[data-ovt]');if(t){ovType=t.dataset.ovt;renderOv()}});
+$('#ovctl').addEventListener('click',e=>{const t=e.target.closest('[data-ovt]');if(t){ovType=t.dataset.ovt;renderOv()}if(e.target.closest('[data-ovclear]')){ovSel=null;renderOv()}});
 $('#ov').addEventListener('click',e=>{
   const t=e.target.closest('[data-ovt]');if(t){ovType=t.dataset.ovt;return renderOv()}
   if(e.target.closest('[data-ovclear]')){ovSel=null;return renderOv()}

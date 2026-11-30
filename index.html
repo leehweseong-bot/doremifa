@@ -49,7 +49,7 @@ button.lfb{background:var(--lfh);border-color:var(--lfh);color:light-dark(#4a3a0
 
 table.grid{border-collapse:collapse;width:100%;font-size:17px;table-layout:fixed}
 .pane{max-width:none}
-.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:18px 22px;align-items:start}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(540px,100%),1fr));gap:18px 22px;align-items:start}
 .lists h3{margin:0 0 8px;font-size:19px}.lists h3 span{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
 .lists h3.M{color:var(--m)}.lists h3.F{color:var(--f)}
 .thb{background:none;border:0;min-height:0;padding:4px 2px;font:inherit;font-weight:700;color:inherit;cursor:pointer;width:100%;line-height:1.25;border-radius:6px}
@@ -191,8 +191,17 @@ button.pt{min-height:30px;cursor:pointer}
 .jf{--fc:light-dark(#dcdcd6,#3a3d3b);background:linear-gradient(to top,var(--fc) var(--fh),transparent var(--fh))}.jf.h1{--fh:33.4%}.jf.h2{--fh:66.7%}.jf.h3{--fh:100%}
 .jf.f0{--fc:light-dark(#f7c1c1,#5a2626)}.jf.f1{--fc:light-dark(#fbd2ab,#5a3a1c)}.jf.f2{--fc:light-dark(#b5d4f4,#1d3a5c)}.jf.f3{--fc:light-dark(#bfe6cc,#1d4a30)}
 .jb.jf:hover{filter:brightness(.96)}
+.ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
+.grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
+.grid td small.scr{display:block;font-size:11px;font-weight:700;color:light-dark(#6a3fb5,#c3a6f5);line-height:1;margin-top:1px}
+.sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
+.lists h3{display:flex;align-items:center;flex-wrap:wrap}
+.ovg.rkg{grid-auto-columns:minmax(300px,1fr)}
+.ovs.rks{grid-template-columns:1.8em minmax(0,1fr) 1.6em 1.6em 2.6em 2.4em}
+.ovs.rks b small{font-size:11px;font-weight:500;color:var(--mut);margin-left:5px}
+.ovs em.sc{font-style:normal;font-weight:700;font-size:13px;text-align:right;color:light-dark(#6a3fb5,#c3a6f5)}.ovs em.sc.hm::after{content:'가';font-size:10px;margin-left:2px;padding:0 2px;border-radius:3px;background:light-dark(#fdecea,#3a1f1d);color:light-dark(#a3352d,#f29a92)}
 .ovs em.pl{background:light-dark(#f1eafd,#2a2140);color:light-dark(#6a3fb5,#c3a6f5)}
-.grid tr:has(.ob.on:not(.pb)) td input[data-f=name]{color:var(--mut);text-decoration:line-through}
+.grid tr:has(.ob.on:not(.pb):not(.hb)) td input[data-f=name]{color:var(--mut);text-decoration:line-through}
 .prb{width:100%;min-height:46px;height:100%;border:0;border-radius:0;background:transparent;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;padding:4px 8px}
 .prb .pt{font-size:15px;padding:3px 10px}
 .prb:hover{background:light-dark(#f4f7f5,#1a2420)}
@@ -295,7 +304,7 @@ const STGS=['도 · 몰라서 자주 어김','레 · 칭찬·꾸중 때문에','
 const WK=['0회','1~2회','3~4회','5회 이상'],WKV=[0,1.5,3.5,6];
 const LSTGD=['학습을 위해서 개별 지도가 필요하다.','능력에 비해 결과가 미흡하다.','배우는 이유를 알고 스스로 노력한다.','자신뿐만 아니라 친구들의 배움도 돕는다.'];
 const MODE={life:{wk:'wk',stg:'stg',q1:'일주일에 생활지도가 필요한 횟수',q2:'규칙을 지키거나 어기는 이유',d:null,t:'생활'},learn:{wk:'lwk',stg:'lstg',q1:'일주일에 학습지도가 필요한 횟수',q2:'학습 태도',d:null,t:'학습'}};
-const COLS=['cls','no','name','sex','ac','sp','wk','stg'],CL=['현재반','번호','이름','성별','학업','배려','주당 생활지도','단계'];
+const COLS=['cls','no','name','sex','ac','sp','wk','stg'],CL=['학반','번호','이름','성별','학업','배려','주당 생활지도','단계'];
 let S={set:{k:6,label:'num',tab:'list'},stu:[],pairs:[],asg:{},nextId:1};
 let sel=null,undo=[],dl=null;
 const $=q=>document.querySelector(q);
@@ -353,22 +362,29 @@ function pairsOf(id){return S.pairs.filter(p=>p.a===id||p.b===id).map(p=>({t:p.t
 function pairCell(s){const B=byId(),L=pairsOf(s.id).map(x=>({t:x.t,st:B[x.o]})).filter(x=>x.st);
   return `<button class="prb" data-pair="${s.id}" aria-label="${esc(s.name)} 분리·동반">${L.length?L.map(x=>`<span class="pt ${x.t}" title="${x.t==='sep'?'분리':'동반'}">${x.t==='sep'?'':'동반 '}${esc(x.st.name)}</span>`).join(''):'<span class="pt none">+</span>'}</button>`}
 function cells(s,sex){
-  const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['현재반','번호','이름','성별','학습','생활','분리·동반','+1','전출'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
+  const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['현재반','번호','이름','성별','학습','생활','분리·동반','+1','전출','가정'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
   return L(0,'c',`<input data-f="cls" value="${esc(s?v('cls'):myCls())}" aria-label="현재반">`)+
-    L(1,'c',`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
+    L(1,'c',`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">${s&&S.set.sort==='score'?`<small class="scr" title="지도 점수">${fmtSc(score(s))}</small>`:''}`)+
     L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름 입력"'}>`)+
     L(3,'c',`<select data-f="sex" aria-label="성별">${opts([['','-'],['M','남'],['F','여']],s?v('sex'):sex)}</select>`)+
     L(4,'c lf',s?`<button class="jb${jf(s.lstg,s.lwk)}" data-jm="learn" data-jid="${s.id}" aria-label="${esc(s.name)} 학습${has(s.lwk)?' 주당 '+WK[+s.lwk]:''}">${has(s.lstg)?SG(+s.lstg):''}</button>`:'')+
     L(5,'c lf',s?`<button class="jb${jf(s.stg,s.wk)}" data-jm="life" data-jid="${s.id}" aria-label="${esc(s.name)} 생활${has(s.wk)?' 주당 '+WK[+s.wk]:''}">${has(s.stg)?SG(+s.stg):''}</button>`:'')+
+    L(9,'c oc',s?`<button class="ob hb${s.home?' on':''}" data-home="${s.id}" aria-pressed="${!!s.home}" aria-label="${esc(s.name)} 가정 연계 어려움">${s.home?'어려움':''}</button>`:'')+
     L(6,'pc',s?pairCell(s):'')+
     L(7,'c oc',s?`<button class="ob pb${s.plus?' on':''}" data-plus="${s.id}" aria-pressed="${!!s.plus}" aria-label="${esc(s.name)} +1 처리">${s.plus?'+1':''}</button>`:'')+
     L(8,'c oc',s?`<button class="ob${s.out?' on':''}" data-out="${s.id}" aria-pressed="${!!s.out}" aria-label="${esc(s.name)} 전출 예정">${s.out?'예정':''}</button>`:'');
 }
 function table(list,sex,title){
-  return `<div><h3 class="${sex}">${title}<span>${list.length}명</span></h3><table class="grid"><colgroup><col style="width:3em"><col style="width:2.4em"><col style="width:5em"><col style="width:3em"><col style="width:3.4em"><col style="width:3.4em"><col><col style="width:2.6em"><col style="width:2.6em"><col style="width:30px"></colgroup>
-  <thead><tr><th>현재반</th><th>번호</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th>분리·동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
+  return `<div><h3 class="${sex}">${title}<span>${list.length}명</span>${sortSeg('sort')}</h3><table class="grid"><colgroup><col style="width:2.6em"><col style="width:2.4em"><col style="width:4.4em"><col style="width:2.8em"><col style="width:3.1em"><col style="width:3.1em"><col style="width:3.3em"><col><col style="width:2.4em"><col style="width:2.4em"><col style="width:30px"></colgroup>
+  <thead><tr><th>학반</th><th>번호</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh">가정 연계<small class="p">어려움</small></th><th>분리·동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
+const INT=[2,1.5,1,.5];
+/* 지도 점수 = 학습(횟수×강도) + 생활(횟수×강도, 가정 연계 어려움이면 ×1.5). 횟수 0·1.5·3.5·6, 강도 도2·레1.5·미1·파0.5 */
+const score=s=>{if(!s||s.out)return 0;const a=(has(s.lwk)?WKV[+s.lwk]:0)*(has(s.lstg)?INT[+s.lstg]:1),b=(has(s.wk)?WKV[+s.wk]:0)*(has(s.stg)?INT[+s.stg]:1)*(s.home?1.5:1);return a+b};
+const fmtSc=x=>String(Math.round(x*10)/10);
+const byScore=L=>[...L].sort((a,b)=>(!!a.out-!!b.out)||score(b)-score(a)||num(a.cls)-num(b.cls)||num(a.no)-num(b.no));
+const sortSeg=k=>`<span class="seg sseg" role="group" aria-label="정렬"><button data-sort="${k}:no" class="${S.set[k]!=='score'?'on':''}">번호순</button><button data-sort="${k}:score" class="${S.set[k]==='score'?'on':''}">지도순</button></span>`;
 const SG=i=>`<span class="sg sg${i}">${STG[i]}</span>`;
 const jf=(st,wk)=>has(wk)&&+wk>0?` jf h${+wk}${has(st)?' f'+st:''}`:'';
 const CC=['light-dark(#fef1f1,#2c1a1b)','light-dark(#fef4ec,#2c2118)','light-dark(#fdf9e6,#2a2619)','light-dark(#eff9f0,#16261a)','light-dark(#eef5fd,#172230)','light-dark(#f1f2fc,#1b1d33)','light-dark(#f7f1fc,#241b30)'];
@@ -381,7 +397,7 @@ const myRows=()=>{const m=myCls();return sorted().filter(s=>String(s.cls)===m)};
 function renderList(){
   const c=classes(),m=myCls();
   $('#myc').innerHTML=c.length>1?`<span>우리 반</span>${c.map(x=>`<button data-my="${esc(x)}" class="${x===m?'on':''}">${esc(x||'반 없음')}</button>`).join('')}`:'';
-  const rows=myRows(),M=rows.filter(s=>s.sex==='M'),F=rows.filter(s=>s.sex==='F'),U=rows.filter(s=>s.sex!=='M'&&s.sex!=='F');
+  const rows=S.set.sort==='score'?byScore(myRows()):myRows(),M=rows.filter(s=>s.sex==='M'),F=rows.filter(s=>s.sex==='F'),U=rows.filter(s=>s.sex!=='M'&&s.sex!=='F');
   $('#lists').innerHTML=table(M,'M','남학생')+table(F,'F','여학생')+(U.length?table(U,'','성별 미입력'):'');
   renderHead();
 }
@@ -422,7 +438,7 @@ function renderJudge(){
 function judgePick(f,v){const s=S.stu.find(x=>x.id===jsel);if(!s)return toast('왼쪽에서 학생을 먼저 고르세요');s[MD()[f]]=v;save();renderHead();renderJudge();
   if(jDone(s)){clearTimeout(jt);jt=setTimeout(()=>{const L=jOrder(),i=L.findIndex(x=>x.id===jsel);const n=L.slice(i+1).find(x=>!jDone(x))||L.find(x=>!jDone(x));if(n){jsel=n.id;renderJudge();const on=$('#jlist .on');if(on)on.scrollIntoView({block:'nearest'})}},300)}}
 function studentOpts(){return sorted().map(s=>`<option value="${s.id}">${esc(s.cls)}반 ${esc(s.no)}번 ${esc(s.name)}</option>`).join('')}
-/* 편성 기준: 0 인원(+1 처리 학생은 2명으로 셈) · 1 남 · 2-5 학습 도레미파 · 6-9 생활 도레미파 · 10 생활지도량 · 11 생활 주5+ · 12 학습지도량 · 13 전출 예정 · 14+ 출신반 (전출 예정 학생은 13번만 셈) */
+/* 편성 기준: 14 지도 점수 · 15+ 출신반 · 0 인원(+1 처리 학생은 2명으로 셈) · 1 남 · 2-5 학습 도레미파 · 6-9 생활 도레미파 · 10 생활지도량 · 11 생활 주5+ · 12 학습지도량 · 13 전출 예정 · 14+ 출신반 (전출 예정 학생은 13번만 셈) */
 function optimize(){
   const st=S.stu,N=st.length,k=K();
   const idx=new Map(st.map((s,i)=>[s.id,i]));
@@ -438,8 +454,8 @@ function optimize(){
   const units=[...um.values()].map(m=>{let fx=-1;for(const i of m){const v=st[i].fix;if(has(v)&&+v<k)fx=+v}return{m,fx}});
   const free=units.map((_,i)=>i).filter(i=>units[i].fx<0);
   const prevs=[...new Set(st.map(s=>String(s.cls)))],P=prevs.length,pi=new Map(prevs.map((p,i)=>[p,i]));
-  const D=14+P,W=new Float64Array(D);[10,8,5,3,2,5,6,3,2,6,1.5,6,1.2,6].forEach((w,i)=>W[i]=w);for(let d=14;d<D;d++)W[d]=2;
-  const feat=st.map(s=>{if(s.out)return [[13,1]];const a=[[0,s.plus?2:1],[10,WKV[has(s.wk)?+s.wk:1]],[12,WKV[has(s.lwk)?+s.lwk:1]],[14+pi.get(String(s.cls)),1]];
+  const D=15+P,W=new Float64Array(D);[10,8,5,3,2,5,6,3,2,6,1.5,6,1.2,6,.4].forEach((w,i)=>W[i]=w);for(let d=15;d<D;d++)W[d]=2;
+  const feat=st.map(s=>{if(s.out)return [[13,1]];const a=[[0,s.plus?2:1],[10,WKV[has(s.wk)?+s.wk:1]],[12,WKV[has(s.lwk)?+s.lwk:1]],[14,score(s)],[15+pi.get(String(s.cls)),1]];
     if(s.sex==='M')a.push([1,1]);if(has(s.lstg))a.push([2+(+s.lstg),1]);if(has(s.stg))a.push([6+(+s.stg),1]);if(has(s.wk)&&+s.wk===3)a.push([11,1]);return a});
   const tgt=new Float64Array(D);feat.forEach(a=>a.forEach(([d,v])=>tgt[d]+=v/k));
   let best=null,bestCost=Infinity;
@@ -499,7 +515,7 @@ function renderResult(){
   box.innerHTML=`<div class="ovg">${C.map((c,i)=>{const n=c.filter(s=>!s.out),m=n.filter(s=>s.sex==='M').length,o=c.length-n.length,pl=n.filter(s=>s.plus).length,can=sS&&S.asg[sel]!==i;
     const pv={};n.forEach(s=>pv[s.cls]=(pv[s.cls]||0)+1);
     return `<section class="ovk"><header><b>${cname(i)}</b><span>${n.length}명${pl?`<em class="hp">+${pl}</em>`:''}${o?` +전출${o}`:''} · 남${m} 여${n.length-m}</span></header>${can?`<button class="mv" data-mv="${i}">${esc(sS.name)} 여기로</button>`:''}${sS&&S.asg[sel]===i?`<button class="mv fx" data-fix="1">${has(sS.fix)?'고정 풀기':esc(sS.name)+' 이 반에 고정'}</button>`:''}<div class="ovl">${c.map(row).join('')}</div>
-    <footer><b>주당 지도 횟수 (추정)</b>${(()=>{const t=f=>Math.round(n.reduce((a,s)=>a+(has(s[f])?WKV[+s[f]]:0),0));return `<span class="pc">학습 <i>${t('lwk')}</i>회</span><span class="pc">생활 <i>${t('wk')}</i>회</span>`})()}<b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)}반 <i>${pv[p]||0}</i></span>`).join('')}</footer></section>`}).join('')}</div>`;
+    <footer><b>주당 지도 횟수 (추정)</b>${(()=>{const t=f=>Math.round(n.reduce((a,s)=>a+(has(s[f])?WKV[+s[f]]:0),0));return `<span class="pc">학습 <i>${t('lwk')}</i>회</span><span class="pc">생활 <i>${t('wk')}</i>회</span><span class="pc">지도 점수 <i>${Math.round(n.reduce((a,s)=>a+score(s),0))}</i></span>`})()}<b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)}반 <i>${pv[p]||0}</i></span>`).join('')}</footer></section>`}).join('')}</div>`;
 }
 
 /* 엑셀 */
@@ -566,7 +582,8 @@ function renderOv(){
   const bar=`<div class="ovbar"><div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div>
     <span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> 선택됨 — ${ovType==='sep'?'떼어 놓을':'함께 둘'} 학생을 누르세요. 한 번 더 누르면 풀려요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생을 누른 뒤, 분리하거나 동반할 학생을 누르세요.'}</span><span class="ovn">조건 ${S.pairs.length}개</span></div>`;
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u>${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  $('#ov').innerHTML=bar+`<div class="ovg">${c.map(card).join('')}</div>`;
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc${s.home?' hm':''}" title="지도 점수${s.home?' · 가정 연계 어려움':''}">${fmtSc(score(s))}</em><u>${marks(s.id)}</u></button>`).join('')}</div></section>`};
+  $('#ov').innerHTML=bar.replace('<span class="ovn">',sortSeg('ovsort')+'<span class="ovn">')+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
 /* 반별 파일 내보내기 · 동학년 합치기 */
 const skey=s=>`${String(s.cls).trim()}|${String(s.no).trim()}|${String(s.name).trim()}`;
@@ -574,7 +591,7 @@ const slabel=s=>`${s.cls} ${s.no} ${s.name}`;
 function exportClass(){
   if(!ready())return;if(!S.stu.length)return toast('먼저 명단을 넣어 주세요');
   const wb=XLSX.utils.book_new(),L=sorted();
-  XLSX.utils.book_append_sheet(wb,sheet([['현재반','번호','이름','성별','학습','주당 학습지도','생활','주당 생활지도','+1 처리','전출 예정'],...L.map(s=>[s.cls,s.no,s.name,sx(s),has(s.lstg)?STG[+s.lstg]:'',has(s.lwk)?WK[+s.lwk]:'',has(s.stg)?STG[+s.stg]:'',has(s.wk)?WK[+s.wk]:'',s.plus?'예':'',s.out?'예정':''])],[7,6,10,6,6,13,6,13,8,9]),'명단');
+  XLSX.utils.book_append_sheet(wb,sheet([['현재반','번호','이름','성별','학습','주당 학습지도','생활','주당 생활지도','가정 연계 어려움','+1 처리','전출 예정'],...L.map(s=>[s.cls,s.no,s.name,sx(s),has(s.lstg)?STG[+s.lstg]:'',has(s.lwk)?WK[+s.lwk]:'',has(s.stg)?STG[+s.stg]:'',has(s.wk)?WK[+s.wk]:'',s.home?'예':'',s.plus?'예':'',s.out?'예정':''])],[7,6,10,6,6,13,6,13,10,8,9]),'명단');
   const B=byId(),P=[['조건','학생 1','학생 2']];S.pairs.forEach(p=>{const a=B[p.a],b=B[p.b];if(a&&b)P.push([p.t==='sep'?'분리':'동반',slabel(a),slabel(b)])});
   XLSX.utils.book_append_sheet(wb,sheet(P,[6,16,16]),'분리·동반');
   const cc={};L.forEach(s=>cc[s.cls]=(cc[s.cls]||0)+1);const top=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0]||'';
@@ -584,9 +601,9 @@ function readRoster(wb){
   const ws=wb.Sheets['명단']||wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(r=>r.map(c=>String(c??'').trim()));
   const hi=rows.findIndex(r=>r.some(c=>/^(이름|성명)$/.test(c)));if(hi<0)return{list:[],pairs:[]};
   const h=rows[hi],f=re=>h.findIndex(c=>re.test(c));
-  const ix={cls:f(/^(현재\s*반|반)$/),no:f(/^(현재\s*번호|번호)$/),name:f(/^(이름|성명)$/),sex:f(/성별/),lstg:f(/^학습$/),lwk:f(/학습지도/),stg:f(/^생활$/),wk:f(/생활지도/),out:f(/전출/),plus:f(/\+\s*1/)};
+  const ix={cls:f(/^(현재\s*반|반)$/),no:f(/^(현재\s*번호|번호)$/),name:f(/^(이름|성명)$/),sex:f(/성별/),lstg:f(/^학습$/),lwk:f(/학습지도/),stg:f(/^생활$/),wk:f(/생활지도/),out:f(/전출/),plus:f(/\+\s*1/),home:f(/가정/)};
   const list=rows.slice(hi+1).filter(r=>r[ix.name]).map(r=>{const s=newStu();const g=k=>ix[k]>=0?r[ix[k]]:'';
-    s.cls=g('cls');s.no=g('no');s.name=g('name');s.sex=normSex(g('sex'));s.lstg=normStg(g('lstg'));s.lwk=normWk(g('lwk'));s.stg=normStg(g('stg'));s.wk=normWk(g('wk'));s.out=!!String(g('out')).trim();s.plus=!!String(g('plus')).trim();return s});
+    s.cls=g('cls');s.no=g('no');s.name=g('name');s.sex=normSex(g('sex'));s.lstg=normStg(g('lstg'));s.lwk=normWk(g('lwk'));s.stg=normStg(g('stg'));s.wk=normWk(g('wk'));s.out=!!String(g('out')).trim();s.plus=!!String(g('plus')).trim();s.home=!!String(g('home')).trim();return s});
   const pairs=[];const ps=wb.Sheets['분리·동반'];
   if(ps){XLSX.utils.sheet_to_json(ps,{header:1,defval:''}).slice(1).forEach(r=>{const t=/분리/.test(r[0])?'sep':/동반/.test(r[0])?'tog':'';if(!t||!r[1]||!r[2])return;
     const k=v=>{const a=String(v).trim().split(/\s+/);const name=a.pop()||'',no=a.pop()||'';return `${a.join(' ')}|${no}|${name}`};pairs.push({t,a:k(r[1]),b:k(r[2])})})}
@@ -600,7 +617,7 @@ async function mergeFiles(files){
   const go=mode=>{
     if(mode==='rep'){S.stu=[];S.pairs=[];S.asg={};undo=[]}
     const byKey=new Map(S.stu.map(s=>[skey(s),s]));let added=0,upd=0;
-    list.forEach(n=>{const o=byKey.get(skey(n));if(o){['sex','lstg','lwk','stg','wk','out','plus'].forEach(k=>{if(n[k]!==''&&n[k]!=null)o[k]=n[k]});upd++}else{S.stu.push(n);byKey.set(skey(n),n);added++}});
+    list.forEach(n=>{const o=byKey.get(skey(n));if(o){['sex','lstg','lwk','stg','wk','out','plus','home'].forEach(k=>{if(n[k]!==''&&n[k]!=null)o[k]=n[k]});upd++}else{S.stu.push(n);byKey.set(skey(n),n);added++}});
     let pc=0;pairs.forEach(p=>{const a=byKey.get(p.a),b=byKey.get(p.b);if(!a||!b||a===b)return;const i=S.pairs.findIndex(x=>(x.a===a.id&&x.b===b.id)||(x.a===b.id&&x.b===a.id));if(i>=0)S.pairs[i].t=p.t;else{S.pairs.push({a:a.id,b:b.id,t:p.t});pc++}});
     save();setTab('prep');toast(`파일 ${ok}개 · ${added}명 추가${upd?` · ${upd}명 갱신`:''}${pc?` · 조건 ${pc}개`:''}`);
   };
@@ -661,7 +678,8 @@ $('#lists').addEventListener('input',e=>{const el=e.target;if(el.dataset.f!=='ac
   if(el.value&&!tr.dataset.new){const s=S.stu.find(x=>x.id===+tr.dataset.id);if(s){setSel(s,'ac',el.value);save()}moveRow(el,1)}});
 $('#lists').addEventListener('keydown',e=>{const el=e.target;if(!el.dataset||!el.dataset.f||el.tagName!=='INPUT')return;
   if(e.key==='Enter'||e.key==='ArrowDown'){if(moveRow(el,1))e.preventDefault()}else if(e.key==='ArrowUp'){if(moveRow(el,-1))e.preventDefault()}});
-$('#lists').addEventListener('click',e=>{const j=e.target.closest('[data-judge]');if(j)return judgeOpen(j.dataset.judge,j.dataset.jm);const jb=e.target.closest('[data-jid]');if(jb){const x=S.stu.find(z=>z.id===+jb.dataset.jid);return judgeOpen(x&&x.sex,jb.dataset.jm,+jb.dataset.jid)}const pr=e.target.closest('[data-pair]');if(pr)return pairOpen(+pr.dataset.pair);const ob=e.target.closest('[data-out]');const pb=e.target.closest('[data-plus]');if(pb){const x=S.stu.find(z=>z.id===+pb.dataset.plus);if(x){x.plus=!x.plus;save();renderList();toast(x.plus?`${x.name}: +1 처리 (학급 인원 1명 더 셈)`:`${x.name}: +1 처리 취소`)}return}if(ob){const x=S.stu.find(z=>z.id===+ob.dataset.out);if(x){x.out=!x.out;save();renderList();toast(x.out?`${x.name}: 전출 예정`:`${x.name}: 전출 예정 취소`)}return}const d=e.target.closest('[data-del]');if(!d)return;const id=+d.dataset.del;S.stu=S.stu.filter(s=>s.id!==id);S.pairs=S.pairs.filter(p=>p.a!==id&&p.b!==id);delete S.asg[id];save();renderList()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const [k,v]=b.dataset.sort.split(':');S.set[k]=v;save();if(k==='sort')renderList();else renderOv()});
+$('#lists').addEventListener('click',e=>{const j=e.target.closest('[data-judge]');if(j)return judgeOpen(j.dataset.judge,j.dataset.jm);const jb=e.target.closest('[data-jid]');if(jb){const x=S.stu.find(z=>z.id===+jb.dataset.jid);return judgeOpen(x&&x.sex,jb.dataset.jm,+jb.dataset.jid)}const pr=e.target.closest('[data-pair]');if(pr)return pairOpen(+pr.dataset.pair);const ob=e.target.closest('[data-out]');const hb=e.target.closest('[data-home]');if(hb){const x=S.stu.find(z=>z.id===+hb.dataset.home);if(x){x.home=!x.home;save();renderList()}return}const pb=e.target.closest('[data-plus]');if(pb){const x=S.stu.find(z=>z.id===+pb.dataset.plus);if(x){x.plus=!x.plus;save();renderList();toast(x.plus?`${x.name}: +1 처리 (학급 인원 1명 더 셈)`:`${x.name}: +1 처리 취소`)}return}if(ob){const x=S.stu.find(z=>z.id===+ob.dataset.out);if(x){x.out=!x.out;save();renderList();toast(x.out?`${x.name}: 전출 예정`:`${x.name}: 전출 예정 취소`)}return}const d=e.target.closest('[data-del]');if(!d)return;const id=+d.dataset.del;S.stu=S.stu.filter(s=>s.id!==id);S.pairs=S.pairs.filter(p=>p.a!==id&&p.b!==id);delete S.asg[id];save();renderList()});
 $('#jx').addEventListener('click',judgeClose);
 $('#jlist').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;clearTimeout(jt);jsex=b.dataset.g;const L=jOrder();const f=L.find(s=>!jDone(s))||L[0];jsel=f?f.id:null;renderJudge()});
 $('#px').addEventListener('click',pairClose);

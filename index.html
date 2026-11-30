@@ -158,7 +158,7 @@ button.pt{min-height:30px;cursor:pointer}
 .ovmsg{font-size:15px;color:var(--mut);flex:1}.ovmsg b{color:var(--ink)}.ovn{font-size:14px;color:var(--mut)}
 .ovx{min-height:30px;padding:0 10px;margin-left:8px;font-size:13px}
 #ovtype button[data-ovt=sep].on{background:var(--bad);color:#fff}#ovtype button[data-ovt=tog].on{background:var(--okc);color:#fff}
-.ovg{display:grid;grid-auto-flow:column;grid-auto-columns:224px;gap:10px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.ovg{display:grid;grid-auto-flow:column;grid-auto-columns:240px;gap:10px;overflow-x:auto;padding-bottom:8px;align-items:start}
 .ovk{background:var(--cc,var(--card));border-radius:12px;padding:8px;border-top:4px solid var(--board)}
 .ovk header{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 6px}.ovk header b{font-size:18px}.ovk header span{color:var(--mut);font-size:14px}
 .ovl{display:grid;gap:2px}
@@ -197,10 +197,26 @@ button.pt{min-height:30px;cursor:pointer}
 .grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
 .sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
 .lists h3{display:flex;align-items:center;flex-wrap:wrap}
-.ovg.rkg{grid-auto-columns:minmax(300px,1fr)}
-.ovs.rks{grid-template-columns:1.8em minmax(0,1fr) 1.6em 1.6em 2.6em 2.4em}
+
+.ovs.rks{grid-template-columns:1.8em 6.4em 1.6em 1.6em 2.8em 1.4em 1.9em 2.8em}
 .ovs.rks b small{font-size:11px;font-weight:500;color:var(--mut);margin-left:5px}
 .ovs em.sc{font-style:normal;font-weight:700;font-size:13px;text-align:right;color:light-dark(#6a3fb5,#c3a6f5)}.ovs em.sc.hm::after{content:'가';font-size:10px;margin-left:2px;padding:0 2px;border-radius:3px;background:light-dark(#fdecea,#3a1f1d);color:light-dark(#a3352d,#f29a92)}
+.ovs em.xh,.ovs em.xp{text-align:center;padding:0 2px}.ovs em.xh{background:light-dark(#fdecea,#3a1f1d);color:light-dark(#a3352d,#f29a92)}.ovs em.xp{background:light-dark(#f1eafd,#2a2140);color:light-dark(#6a3fb5,#c3a6f5)}.ovs em.no{visibility:hidden}
+.ovs:not(.rs):not(.rks){grid-template-columns:1.6em 3.9em 1.6em 1.6em 1.4em 1.9em minmax(0,1fr)}
+.ovg.rkg{grid-auto-columns:max-content}
+.rkr{display:flex;gap:4px;align-items:stretch}.rkr .ovs{flex:1}
+.edb{min-height:0;padding:0 8px;font-size:12px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.edb:hover{border-color:var(--ink)}
+.edbox{width:min(560px,100%)}.edbox h3 small{font-size:14px;font-weight:500;color:var(--mut);margin-left:8px}.edbox h3 small b{color:light-dark(#6a3fb5,#c3a6f5)}
+.edr{display:grid;grid-template-columns:3em 1fr;gap:6px 10px;align-items:center;margin:12px 0}.edr>b{grid-row:span 2;font-size:16px}
+.eds,.edw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.eds button,.edw button,.edt button{min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.eds button.eg{font-size:17px;font-weight:800;color:var(--sgc)}.eds button.eg.on{background:var(--sgc);border-color:var(--sgc);color:#fff}
+.edw button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.edt{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.edt button{padding:0 14px}
+.edt button.home.on{background:light-dark(#fdecea,#3a1f1d);border-color:light-dark(#a3352d,#f29a92);color:light-dark(#a3352d,#f29a92);font-weight:700}
+.edt button.plus.on{background:light-dark(#f1eafd,#2a2140);border-color:light-dark(#6a3fb5,#c3a6f5);color:light-dark(#6a3fb5,#c3a6f5);font-weight:700}
+.edt button.out.on{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:700}
 .ovs em.pl{background:light-dark(#f1eafd,#2a2140);color:light-dark(#6a3fb5,#c3a6f5)}
 .grid tr:has(.ob.on:not(.pb):not(.hb)) td input[data-f=name]{color:var(--mut);text-decoration:line-through}
 .prb{width:100%;min-height:46px;height:100%;border:0;border-radius:0;background:transparent;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;padding:4px 8px}
@@ -281,6 +297,10 @@ table.grid.small{min-width:0;font-size:16px;border-collapse:separate;border-spac
    <p class="qq" id="q2"></p><div class="qopts st" id="qstg"></div>
   </div>
  </div>
+</div></div>
+<div id="edlg" class="dlg" hidden><div class="box edbox" role="dialog" aria-modal="true" aria-labelledby="edn">
+ <div class="uph"><h3 id="edn"></h3><button class="x" id="edx" aria-label="닫기">✕</button></div>
+ <div id="edbody"></div>
 </div></div>
 <div id="pairdlg" class="dlg" hidden><div class="box pbox" role="dialog" aria-modal="true" aria-labelledby="pname">
  <div class="uph"><h3 id="pname"></h3><button class="x" id="px" aria-label="닫기">✕</button></div>
@@ -386,6 +406,7 @@ const score=s=>{if(!s||s.out)return 0;const a=(has(s.lwk)?WKV[+s.lwk]:0)*(has(s.
 const fmtSc=x=>String(Math.round(x*10)/10);
 const byScore=L=>[...L].sort((a,b)=>(!!a.out-!!b.out)||score(b)-score(a)||num(a.cls)-num(b.cls)||num(a.no)-num(b.no));
 const sortSeg=k=>`<span class="seg sseg" role="group" aria-label="정렬"><button data-sort="${k}:no" class="${S.set[k]!=='score'?'on':''}">번호순</button><button data-sort="${k}:score" class="${S.set[k]==='score'?'on':''}">지도순</button></span>`;
+const xm=s=>`<em class="xh${s.home?'':' no'}" title="가정 연계 어려움">가</em><em class="xp${s.plus&&!s.out?'':' no'}" title="+1 처리">+1</em>`;
 const SG=i=>`<span class="sg sg${i}">${STG[i]}</span>`;
 const jf=(st,wk)=>has(wk)&&+wk>0?` jf h${+wk}${has(st)?' f'+st:''}`:'';
 const CC=['light-dark(#fef1f1,#2c1a1b)','light-dark(#fef4ec,#2c2118)','light-dark(#fdf9e6,#2a2619)','light-dark(#eff9f0,#16261a)','light-dark(#eef5fd,#172230)','light-dark(#f1f2fc,#1b1d33)','light-dark(#f7f1fc,#241b30)'];
@@ -582,10 +603,28 @@ function renderOv(){
   const sel=ovSel!=null?B[ovSel]:null;
   const bar=`<div class="ovbar"><div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div>
     <span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> 선택됨 — ${ovType==='sep'?'떼어 놓을':'함께 둘'} 학생을 누르세요. 한 번 더 누르면 풀려요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생을 누른 뒤, 분리하거나 동반할 학생을 누르세요.'}</span><span class="ovn">조건 ${S.pairs.length}개</span></div>`;
-  const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u>${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc${s.home?' hm':''}" title="지도 점수${s.home?' · 가정 연계 어려움':''}">${fmtSc(score(s))}</em><u>${marks(s.id)}</u></button>`).join('')}</div></section>`};
+  const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i>${xm(s)}<u>${marks(s.id)}</u></button>`).join('')}</div></section>`};
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 고치기">고치기</button></div>`).join('')}</div></section>`};
   $('#ov').innerHTML=bar.replace('<span class="ovn">',sortSeg('ovsort')+'<span class="ovn">')+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
+/* 학생 정보 고치기 창 (준비 · 지도순) */
+let edId=null;
+function edOpen(id){edId=id;$('#edlg').hidden=false;edRender()}
+function edClose(){$('#edlg').hidden=true;edId=null;renderOv()}
+function edRender(){
+  const s=S.stu.find(x=>x.id===edId);if(!s)return edClose();
+  $('#edn').innerHTML=`${esc(s.name)}<small>${esc(s.cls)}${s.cls?'반 ':''}${esc(s.no)}${s.no?'번':''} · 지도 점수 <b>${fmtSc(score(s))}</b></small>`;
+  const st=f=>STG.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="eg sg${i}${String(s[f])===String(i)?' on':''}">${t}</button>`).join('');
+  const wk=f=>WK.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="${String(s[f])===String(i)?'on':''}">${t}</button>`).join('');
+  const tg=(k,t)=>`<button data-et="${k}" class="et ${k}${s[k]?' on':''}" aria-pressed="${!!s[k]}">${t}</button>`;
+  $('#edbody').innerHTML=`<div class="edr"><b>학습</b><div class="eds">${st('lstg')}</div><div class="edw">${wk('lwk')}</div></div>
+  <div class="edr"><b>생활</b><div class="eds">${st('stg')}</div><div class="edw">${wk('wk')}</div></div>
+  <div class="edt">${tg('home','가정 연계 어려움')}${tg('plus','+1 처리')}${tg('out','전출 예정')}</div>`;
+}
+$('#edx').addEventListener('click',edClose);
+$('#edlg').addEventListener('click',e=>{if(e.target.id==='edlg')return edClose();const s=S.stu.find(x=>x.id===edId);if(!s)return;
+  const f=e.target.closest('[data-ef]');if(f){const k=f.dataset.ef,v=f.dataset.v;s[k]=String(s[k])===v?'':v;save();renderOv();return edRender()}
+  const t=e.target.closest('[data-et]');if(t){const k=t.dataset.et;s[k]=!s[k];save();renderOv();return edRender()}});
 /* 반별 파일 내보내기 · 동학년 합치기 */
 const skey=s=>`${String(s.cls).trim()}|${String(s.no).trim()}|${String(s.name).trim()}`;
 const slabel=s=>`${s.cls} ${s.no} ${s.name}`;
@@ -642,6 +681,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-my]');if(!
 $('#ov').addEventListener('click',e=>{
   const t=e.target.closest('[data-ovt]');if(t){ovType=t.dataset.ovt;return renderOv()}
   if(e.target.closest('[data-ovclear]')){ovSel=null;return renderOv()}
+  const ed=e.target.closest('[data-ed]');if(ed)return edOpen(+ed.dataset.ed);
   const r=e.target.closest('[data-ov]');if(!r)return;const id=+r.dataset.ov;
   if(ovSel==null||ovSel===id){ovSel=ovSel===id?null:id;return renderOv()}
   const i=S.pairs.findIndex(p=>(p.a===ovSel&&p.b===id)||(p.a===id&&p.b===ovSel));

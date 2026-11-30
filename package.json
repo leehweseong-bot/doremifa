@@ -1,0 +1,19 @@
+{
+  "name": "doremifa",
+  "version": "1.0.0",
+  "description": "학년 전체 학생을 학습·생활 도레미파, 분리·동반, 전출 예정을 고려해 다음 학년 반으로 고르게 나누는 웹앱",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  },
+  "keywords": [
+    "education",
+    "class-assignment"
+  ],
+  "author": "",
+  "license": "ISC"
+}

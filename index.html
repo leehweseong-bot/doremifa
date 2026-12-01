@@ -184,15 +184,15 @@ button.pt{min-height:30px;cursor:pointer}
 .jm{display:inline-block;font-size:14px;font-weight:700;background:var(--lfh);color:light-dark(#4a3a00,#f2cd52);border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:4px}
 .ob{display:block;width:100%;height:46px;min-height:0;border:0;border-radius:0;background:transparent;font-size:14px;font-weight:700;color:var(--bad);padding:0}
 .ob:not(.on)::after{content:"";display:inline-block;width:16px;height:16px;border:1.5px solid var(--grid);border-radius:4px;vertical-align:middle}
-.ob.on{background:var(--badbg)}
-.ob.pb{color:light-dark(#6a3fb5,#c3a6f5)}.ob.pb.on{background:light-dark(#f1eafd,#2a2140)}
+.ob.on{background:var(--badbg)}.ob{font-size:13px}
+
 .ovs.out b{text-decoration:line-through;color:var(--mut)}
 .ovk header em.hp{font-style:normal;font-size:12px;font-weight:700;margin-left:3px;padding:0 4px;border-radius:3px;background:light-dark(#f1eafd,#2a2140);color:light-dark(#6a3fb5,#c3a6f5)}
 .ovk header b{white-space:nowrap}
 .jf{--fc:light-dark(#dcdcd6,#3a3d3b);background:linear-gradient(to top,var(--fc) var(--fh),transparent var(--fh))}.jf.h1{--fh:33.4%}.jf.h2{--fh:66.7%}.jf.h3{--fh:100%}
 .jf.f0{--fc:light-dark(#f7c1c1,#5a2626)}.jf.f1{--fc:light-dark(#fbd2ab,#5a3a1c)}.jf.f2{--fc:light-dark(#b5d4f4,#1d3a5c)}.jf.f3{--fc:light-dark(#bfe6cc,#1d4a30)}
 .jb.jf:hover{filter:brightness(.96)}
-.ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
+
 .grid th.pch{font-size:14px;line-height:1.2}.grid th.hh .hl{display:block;font-size:11px;letter-spacing:-.6px;white-space:nowrap}.grid th.hh small{font-size:10.5px;letter-spacing:-.3px}.grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
 .grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
 .sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.ovctl{display:inline-flex;gap:8px;align-items:center;margin-left:18px;vertical-align:middle;flex-wrap:wrap}.ovctl .ovmsg{flex:none;font-size:14px;margin-left:4px}.ovctl .ovx{min-height:26px;font-size:12px;padding:0 8px;margin-left:6px}.ovctl .seg{padding:2px}.ovctl .seg button,.ovctl .sseg button{min-height:30px;padding:0 12px;font-size:14px}.ovctl .sseg{margin-left:0}
@@ -219,7 +219,7 @@ button.pt{min-height:30px;cursor:pointer}
 .edt button.home.on{background:light-dark(#fdecea,#3a1f1d);border-color:light-dark(#a3352d,#f29a92);color:light-dark(#a3352d,#f29a92);font-weight:700}
 .edt button.plus.on{background:light-dark(#f1eafd,#2a2140);border-color:light-dark(#6a3fb5,#c3a6f5);color:light-dark(#6a3fb5,#c3a6f5);font-weight:700}
 .edt button.out.on{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:700}
-.ob.rb{color:light-dark(#0f7a5a,#7fd8b8);font-size:12px}.ob.rb.on{background:light-dark(#e3f5ee,#16302a)}
+
 .ovs em.xr{background:light-dark(#e3f5ee,#16302a);color:light-dark(#0f7a5a,#7fd8b8);text-align:center;padding:0 2px}
 .edt button.rel.on{background:light-dark(#e3f5ee,#16302a);border-color:light-dark(#0f7a5a,#7fd8b8);color:light-dark(#0f7a5a,#7fd8b8);font-weight:700}
 .lists table.grid{font-size:16px}
@@ -404,7 +404,7 @@ function cells(s,sex){
 }
 function table(list,sex,title){
   return `<div><h3 class="${sex}">${title}<span>${list.length}명</span>${sortSeg('sort')}</h3><table class="grid"><colgroup><col style="width:2.6em"><col style="width:2.4em"><col style="width:4.4em"><col style="width:3em"><col style="width:3.1em"><col style="width:3.1em"><col style="width:2.9em"><col style="width:2.9em"><col><col style="width:2.4em"><col style="width:2.4em"><col style="width:30px"></colgroup>
-  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh" title="가정 연계 어려움"><span class="hl">가정 연계</span><small class="p">어려움</small></th><th class="hh" title="관계 지원 필요"><span class="hl">관계 지원</span><small class="p">필요</small></th><th class="pch">분리<br>동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
+  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh" title="가정 연계 어려움"><span class="hl">가정 연계</span><small class="p">어려움</small></th><th class="hh" title="관계 지원 필요"><span class="hl">관계 지원</span><small class="p">필요</small></th><th class="pch">분리<br>동반</th><th>+1<small class="p">명</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
 const INT=[2,1.5,1,.4];

@@ -393,7 +393,7 @@ function cells(s,sex){
   const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['학반','번호','이름','성별','학습','생활','분리·동반','+1','전출','가정','관계'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
   return L(0,'c',`<input data-f="cls" value="${esc(s?v('cls'):myCls())}" aria-label="현재반">`)+
     L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도 점수">${fmtSc(score(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
-    L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름 입력"'}>`)+
+    L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름"'}>`)+
     L(3,'c',`<select data-f="sex" aria-label="성별">${opts([['','-'],['M','남'],['F','여']],s?v('sex'):sex)}</select>`)+
     L(4,'c lf',s?`<button class="jb${jf(s.lstg,s.lwk)}" data-jm="learn" data-jid="${s.id}" aria-label="${esc(s.name)} 학습${has(s.lwk)?' 주당 '+WK[+s.lwk]:''}">${has(s.lstg)?SG(+s.lstg):''}</button>`:'')+
     L(5,'c lf',s?`<button class="jb${jf(s.stg,s.wk)}" data-jm="life" data-jid="${s.id}" aria-label="${esc(s.name)} 생활${has(s.wk)?' 주당 '+WK[+s.wk]:''}">${has(s.stg)?SG(+s.stg):''}</button>`:'')+

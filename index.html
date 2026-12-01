@@ -193,7 +193,7 @@ button.pt{min-height:30px;cursor:pointer}
 .jf.f0{--fc:light-dark(#f7c1c1,#5a2626)}.jf.f1{--fc:light-dark(#fbd2ab,#5a3a1c)}.jf.f2{--fc:light-dark(#b5d4f4,#1d3a5c)}.jf.f3{--fc:light-dark(#bfe6cc,#1d4a30)}
 .jb.jf:hover{filter:brightness(.96)}
 .ob.hb{color:light-dark(#a3352d,#f29a92);font-size:12px}.ob.hb.on{background:light-dark(#fdecea,#3a1f1d)}
-.grid th.pch{font-size:14px;line-height:1.2}.grid th.hh small{font-size:10.5px;letter-spacing:-.3px}.grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
+.grid th.pch{font-size:14px;line-height:1.2}.grid th.hh .hl{display:block;font-size:11px;letter-spacing:-.6px;white-space:nowrap}.grid th.hh small{font-size:10.5px;letter-spacing:-.3px}.grid th.hh{font-size:12px;line-height:1.2;padding-left:2px;padding-right:2px;white-space:nowrap}
 .grid td .scv{font-weight:700;font-size:15px;color:light-dark(#6a3fb5,#c3a6f5)}
 .sseg{display:inline-flex;vertical-align:middle;margin-left:12px;font-size:13px}.ovctl{display:inline-flex;gap:8px;align-items:center;margin-left:18px;vertical-align:middle;flex-wrap:wrap}.ovctl .ovmsg{flex:none;font-size:14px;margin-left:4px}.ovctl .ovx{min-height:26px;font-size:12px;padding:0 8px;margin-left:6px}.ovctl .seg{padding:2px}.ovctl .seg button,.ovctl .sseg button{min-height:30px;padding:0 12px;font-size:14px}.ovctl .sseg{margin-left:0}
 #prep .bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-start}.sseg button{min-height:28px;padding:0 10px;font-size:13px}
@@ -404,7 +404,7 @@ function cells(s,sex){
 }
 function table(list,sex,title){
   return `<div><h3 class="${sex}">${title}<span>${list.length}명</span>${sortSeg('sort')}</h3><table class="grid"><colgroup><col style="width:2.6em"><col style="width:2.4em"><col style="width:4.4em"><col style="width:3em"><col style="width:3.1em"><col style="width:3.1em"><col style="width:2.9em"><col style="width:2.9em"><col><col style="width:2.4em"><col style="width:2.4em"><col style="width:30px"></colgroup>
-  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh" title="가정 연계 어려움">가정<small class="p">어려움</small></th><th class="hh" title="관계 지원 필요">관계<small class="p">지원 필요</small></th><th class="pch">분리<br>동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
+  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="hh" title="가정 연계 어려움"><span class="hl">가정 연계</span><small class="p">어려움</small></th><th class="hh" title="관계 지원 필요">관계<small class="p">지원 필요</small></th><th class="pch">분리<br>동반</th><th>+1<small class="p">처리</small></th><th>전출<small class="p">예정</small></th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
 const INT=[2,1.5,1,.4];

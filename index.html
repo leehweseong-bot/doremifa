@@ -559,7 +559,7 @@ function renderResult(){
   box.innerHTML=`<div class="ovg">${C.map((c,i)=>{const n=c.filter(s=>!s.out),m=n.filter(s=>s.sex==='M').length,o=c.length-n.length,pl=n.filter(s=>s.plus).length,can=sS&&S.asg[sel]!==i;
     const pv={};n.forEach(s=>pv[s.cls]=(pv[s.cls]||0)+1);
     return `<section class="ovk"><header><b>${cname(i)}</b><span>${n.length}명 · 남${m} 여${n.length-m}</span></header>${can?`<button class="mv" data-mv="${i}">${esc(sS.name)} 여기로</button>`:''}${sS&&S.asg[sel]===i?`<button class="mv fx" data-fix="1">${has(sS.fix)?'고정 풀기':esc(sS.name)+' 이 반에 고정'}</button>`:''}<div class="ovl">${c.map(row).join('')}</div>
-    <footer><div class="fl"><b>학습</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.lstg)&&+s.lstg===i).length}</i></span>`).join('')}</div><div class="fl"><b>생활</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.stg)&&+s.stg===i).length}</i></span>`).join('')}</div><div class="fl"><b>지도량</b><span class="pc"><i>${fmtSc(n.reduce((a,s)=>a+gscore(s),0))}</i>점</span></div><div class="fl"><b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)} <i>${pv[p]||0}</i></span>`).join('')}</div></footer></section>`}).join('')}</div>`;
+    <footer><div class="fl"><b>학습</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.lstg)&&+s.lstg===i).length}</i></span>`).join('')}</div><div class="fl"><b>생활</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.stg)&&+s.stg===i).length}</i></span>`).join('')}</div><div class="fl"><b>지도량</b><span class="pc"><i>${Math.round(n.reduce((a,s)=>a+gscore(s),0))}</i>점</span></div><div class="fl"><b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)} <i>${pv[p]||0}</i></span>`).join('')}</div></footer></section>`}).join('')}</div>`;
 }
 
 /* 엑셀 */

@@ -412,7 +412,7 @@ function table(list,sex,title){
 }
 /* 도·레·미·파 배율 (0.8씩) */
 const INT=[3.2,2.4,1.6,.8];
-/* 지도 점수 = 학습(횟수×강도) + 생활(횟수×강도×1.5) + 가정 연계 어려움 5점. 횟수 0회 1·1~2회 2·3~4회 3·5회 이상 5, 강도 도2·레1.5·미1·파0.4 */
+/* 지도량 = 학습(횟수×배율) + 생활(횟수×배율×1.5) + 가정 연계 어려움 5점 */
 /* 주당 지도 횟수 배점: 0회 0.5 · 1~2회 1.5 · 3~4회 3.5 · 5회 이상 5.5 */
 const SCW=[.5,1.5,3.5,5.5],cw=(w,st)=>has(w)?SCW[+w]:has(st)?.5:0;
 const score=s=>{if(!s||s.out)return 0;const a=cw(s.lwk,s.lstg)*(has(s.lstg)?INT[+s.lstg]:1.6),b=cw(s.wk,s.stg)*(has(s.stg)?INT[+s.stg]:1.6)*1.5;return a+b+(s.home?5:0)};
@@ -473,7 +473,7 @@ function renderJudge(){
 function judgePick(f,v){const s=S.stu.find(x=>x.id===jsel);if(!s)return toast('왼쪽에서 학생을 먼저 고르세요');s[MD()[f]]=v;save();renderHead();renderJudge();
   if(jDone(s)){clearTimeout(jt);jt=setTimeout(()=>{const L=jOrder(),i=L.findIndex(x=>x.id===jsel);const n=L.slice(i+1).find(x=>!jDone(x))||L.find(x=>!jDone(x));if(n){jsel=n.id;renderJudge();const on=$('#jlist .on');if(on)on.scrollIntoView({block:'nearest'})}},300)}}
 function studentOpts(){return sorted().map(s=>`<option value="${s.id}">${esc(s.cls)}반 ${esc(s.no)}번 ${esc(s.name)}</option>`).join('')}
-/* 편성 기준: 14 지도 점수 · 15 관계 지원(반마다 고르게, 있으면 생활 파 학생 1명 이상) · 16 가정 연계 어려움(반마다 고르게) · 17+ 출신반 · 0 인원(+1 처리 학생은 2명으로 셈) · 1 남 · 2-5 학습 도레미파 · 6-9 생활 도레미파 · 10 생활지도량 · 11 생활 주5+ · 12 학습지도량 · 13 전출 예정 · 14+ 출신반 (전출 예정 학생은 13번만 셈) */
+/* 편성 기준: 14 지도량 · 15 관계 지원(반마다 고르게, 있으면 생활 파 학생 1명 이상) · 16 가정 연계 어려움(반마다 고르게) · 17+ 출신반 · 0 인원(+1 처리 학생은 2명으로 셈) · 1 남 · 2-5 학습 도레미파 · 6-9 생활 도레미파 · 10 생활지도량 · 11 생활 주5+ · 12 학습지도량 · 13 전출 예정 · 14+ 출신반 (전출 예정 학생은 13번만 셈) */
 function optimize(){
   const st=S.stu,N=st.length,k=K();
   const idx=new Map(st.map((s,i)=>[s.id,i]));
@@ -619,7 +619,7 @@ function renderOv(){
   $('#ovctl').innerHTML=sortSeg('ovsort')+`<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div><span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span>`;
   const bar='';
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u class="xu">${s.home?'<em class="xh">가</em>':''}${s.rel?'<em class="xr">관</em>':''}${s.plus&&!s.out?'<em class="xp">+1</em>':''}${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도 점수 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도량 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(score(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
   $('#ov').innerHTML=bar+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
 /* 학생 정보 수정 창 (준비 · 지도순) */
@@ -628,7 +628,7 @@ function edOpen(id){edId=id;$('#edlg').hidden=false;edRender()}
 function edClose(){$('#edlg').hidden=true;edId=null;renderOv()}
 function edRender(){
   const s=S.stu.find(x=>x.id===edId);if(!s)return edClose();
-  $('#edn').innerHTML=`${esc(s.name)}<small>${esc(s.cls)}${s.cls?'반 ':''}${esc(s.no)}${s.no?'번':''} · 지도 점수 <b>${fmtSc(score(s))}</b></small>`;
+  $('#edn').innerHTML=`${esc(s.name)}<small>${esc(s.cls)}${s.cls?'반 ':''}${esc(s.no)}${s.no?'번':''} · 지도량 <b>${fmtSc(score(s))}</b></small>`;
   const st=f=>STG.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="eg sg${i}${String(s[f])===String(i)?' on':''}">${t}</button>`).join('');
   const wk=f=>WK.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="${String(s[f])===String(i)?'on':''}">${t}</button>`).join('');
   const tg=(k,t)=>`<button data-et="${k}" class="et ${k}${s[k]?' on':''}" aria-pressed="${!!s[k]}">${t}</button>`;

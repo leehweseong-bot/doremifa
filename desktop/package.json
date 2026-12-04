@@ -1,0 +1,39 @@
+{
+ "name": "doremifa",
+ "productName": "도레미파",
+ "version": "1.0.0",
+ "description": "반편성 도우미 도레미파",
+ "author": "긍정빛나비쌤",
+ "main": "app/main.js",
+ "build": {
+  "appId": "app.pbis.doremifa",
+  "productName": "도레미파",
+  "files": [
+   "app/**/*"
+  ],
+  "win": {
+   "target": [
+    {
+     "target": "portable",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "app/icon.ico",
+   "signAndEditExecutable": false
+  },
+  "portable": {
+   "artifactName": "도레미파_반편성도우미.exe"
+  },
+  "directories": {
+   "output": "dist"
+  }
+ },
+ "devDependencies": {
+  "electron": "^33.4.11",
+  "electron-builder": "^25.1.8",
+  "resedit": "^2.0.3",
+  "xlsx": "^0.18.5"
+ }
+}

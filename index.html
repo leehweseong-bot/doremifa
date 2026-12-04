@@ -490,7 +490,7 @@ function optimize(){
   const free=units.map((_,i)=>i).filter(i=>units[i].fx<0);
   const prevs=[...new Set(st.map(s=>String(s.cls)))],P=prevs.length,pi=new Map(prevs.map((p,i)=>[p,i]));
   /* 남녀 비율은 가장 먼저 맞춰요: 남(1)·여(GF) 수에 큰 가중치를 주고, 목표에서 1명 넘게 벗어나면 크게 벌점 */
-  const GF=17+P,D=GF+1,W=new Float64Array(D);[10,40,5,3,2,5,6,3,2,6,1.5,6,1.2,6,.13,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<GF;d++)W[d]=2;W[GF]=40;
+  const GF=17+P,D=GF+1,W=new Float64Array(D);[10,40,5,3,2,5,6,3,2,6,1.5,6,1.2,6,3,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<GF;d++)W[d]=2;W[GF]=40;
   const feat=st.map(s=>{if(s.out)return [[13,1]];const a=[[0,s.plus?2:1],[10,WKV[has(s.wk)?+s.wk:1]],[12,WKV[has(s.lwk)?+s.lwk:1]],[14,score(s)],[17+pi.get(String(s.cls)),1]];if(s.rel)a.push([15,1]);if(s.home)a.push([16,1]);
     if(s.sex==='M')a.push([1,1]);else a.push([GF,1]);if(has(s.lstg))a.push([2+(+s.lstg),1]);if(has(s.stg))a.push([6+(+s.stg),1]);if(has(s.wk)&&+s.wk===3)a.push([11,1]);return a});
   const tgt=new Float64Array(D);feat.forEach(a=>a.forEach(([d,v])=>tgt[d]+=v/k));

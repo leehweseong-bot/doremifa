@@ -420,10 +420,10 @@ const SCW=[.5,1.5,3.5,5.5],cw=(w,st)=>has(w)?SCW[+w]:has(st)?.5:0;
 const score=s=>{if(!s||s.out)return 0;return Math.round(cw(s.wk,s.stg)*(has(s.stg)?INT[+s.stg]:1.6)*2.5*10)/10+(s.home?5:0)};
 /* 지도 점수(지도순·순위·편성): 생활 지도량 + 학습 지도량 × 0.2 */
 const lscore=s=>{if(!s||s.out)return 0;return Math.round(cw(s.lwk,s.lstg)*(has(s.lstg)?INT[+s.lstg]:1.6)*2.5*10)/10};
-const gscore=s=>score(s)+lscore(s)*.2;
+/* 학습 파·0회는 지도할 게 없으니 더하지 않아요 */
+const lbase=s=>has(s.lstg)&&+s.lstg===3&&(!has(s.lwk)||+s.lwk===0);
+const gscore=s=>score(s)+(lbase(s)?0:lscore(s)*.2);
 const fmtSc=x=>String(Math.round(x*10)/10);
-/* 목록 안에서 정수로 같아지는데 실제 점수가 다른 학생만 소수 한 자리, 나머지는 정수 */
-const scLabels=L=>{const v=new Map(L.map(s=>[s.id,Math.round(gscore(s)*10)/10])),g=new Map();v.forEach(x=>{const r=Math.round(x);if(!g.has(r))g.set(r,new Set());g.get(r).add(x)});const out=new Map();v.forEach((x,id)=>out.set(id,g.get(Math.round(x)).size>1?fmtSc(x):String(Math.round(x))));return out};
 const byScore=L=>[...L].sort((a,b)=>(!!a.out-!!b.out)||gscore(b)-gscore(a)||num(a.cls)-num(b.cls)||num(a.no)-num(b.no));
 const sortSeg=k=>`<span class="seg sseg" role="group" aria-label="정렬"><button data-sort="${k}:no" class="${S.set[k]!=='score'?'on':''}">번호순</button><button data-sort="${k}:score" class="${S.set[k]==='score'?'on':''}">지도순</button></span>`;
 const xm=s=>`<em class="xh${s.home?'':' no'}" title="가정 연계 어려움">가</em><em class="xr${s.rel?'':' no'}" title="관계 지원 필요">관</em><em class="xp${s.plus&&!s.out?'':' no'}" title="+1 처리">+1</em>`;
@@ -626,7 +626,7 @@ function renderOv(){
   $('#ovctl').innerHTML=sortSeg('ovsort')+`<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div><span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span>`;
   const bar='';
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u class="xu">${s.home?'<em class="xh">가</em>':''}${s.rel?'<em class="xr">관</em>':''}${s.plus&&!s.out?'<em class="xp">+1</em>':''}${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx)),LB=scLabels(L);return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도량 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${LB.get(s.id)}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도량 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(gscore(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
   $('#ov').innerHTML=bar+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
 /* 학생 정보 수정 창 (준비 · 지도순) */

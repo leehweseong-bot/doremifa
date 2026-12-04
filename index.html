@@ -487,15 +487,16 @@ function optimize(){
   const units=[...um.values()].map(m=>{let fx=-1;for(const i of m){const v=st[i].fix;if(has(v)&&+v<k)fx=+v}return{m,fx}});
   const free=units.map((_,i)=>i).filter(i=>units[i].fx<0);
   const prevs=[...new Set(st.map(s=>String(s.cls)))],P=prevs.length,pi=new Map(prevs.map((p,i)=>[p,i]));
-  const D=17+P,W=new Float64Array(D);[10,8,5,3,2,5,6,3,2,6,1.5,6,1.2,6,.4,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<D;d++)W[d]=2;
+  /* 남녀 비율은 가장 먼저 맞춰요: 남(1)·여(GF) 수에 큰 가중치를 주고, 목표에서 1명 넘게 벗어나면 크게 벌점 */
+  const GF=17+P,D=GF+1,W=new Float64Array(D);[10,40,5,3,2,5,6,3,2,6,1.5,6,1.2,6,.4,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<GF;d++)W[d]=2;W[GF]=40;
   const feat=st.map(s=>{if(s.out)return [[13,1]];const a=[[0,s.plus?2:1],[10,WKV[has(s.wk)?+s.wk:1]],[12,WKV[has(s.lwk)?+s.lwk:1]],[14,score(s)],[17+pi.get(String(s.cls)),1]];if(s.rel)a.push([15,1]);if(s.home)a.push([16,1]);
-    if(s.sex==='M')a.push([1,1]);if(has(s.lstg))a.push([2+(+s.lstg),1]);if(has(s.stg))a.push([6+(+s.stg),1]);if(has(s.wk)&&+s.wk===3)a.push([11,1]);return a});
+    if(s.sex==='M')a.push([1,1]);else a.push([GF,1]);if(has(s.lstg))a.push([2+(+s.lstg),1]);if(has(s.stg))a.push([6+(+s.stg),1]);if(has(s.wk)&&+s.wk===3)a.push([11,1]);return a});
   const tgt=new Float64Array(D);feat.forEach(a=>a.forEach(([d,v])=>tgt[d]+=v/k));
   let best=null,bestCost=Infinity;
   for(let r=0;r<4;r++){
     const cnt=new Float64Array(k*D),asg=new Int32Array(N).fill(-1),ua=new Int32Array(units.length),cc=new Float64Array(k);
     const addU=(u,c,sg)=>{for(const i of units[u].m){asg[i]=sg>0?c:-1;for(const [d,v] of feat[i])cnt[c*D+d]+=sg*v}if(sg>0)ua[u]=c};
-    const ccost=c=>{let s=0;const o=c*D;for(let d=0;d<D;d++){const x=cnt[o+d]-tgt[d];s+=W[d]*x*x}if(cnt[o+15]>.5&&cnt[o+9]<.5)s+=300;return s};
+    const ccost=c=>{let s=0;const o=c*D;for(let d=0;d<D;d++){const x=cnt[o+d]-tgt[d];s+=W[d]*x*x}if(cnt[o+15]>.5&&cnt[o+9]<.5)s+=300;for(const g of [1,GF]){const e=Math.abs(cnt[o+g]-tgt[g])-1;if(e>0)s+=400*e}return s};
     const sepOf=ms=>{let s=0;for(const i of ms){for(const j of sepA[i])if(asg[j]>=0&&asg[j]===asg[i])s++;for(const j of softA[i])if(asg[j]>=0&&asg[j]===asg[i])s+=.03}return s};
     const ord=units.map((_,i)=>i).sort((a,b)=>(units[b].fx>=0)-(units[a].fx>=0)||units[b].m.length-units[a].m.length||Math.random()-.5);
     for(const u of ord){let c=units[u].fx;

@@ -394,7 +394,7 @@ function pairCell(s){const B=byId(),L=pairsOf(s.id).map(x=>({t:x.t,st:B[x.o]})).
 function cells(s,sex){
   const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['학반','번호','이름','성별','학습','생활','분리·동반','+1','전출','가정','관계'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
   return L(0,'c',`<input data-f="cls" value="${esc(s?v('cls'):myCls())}" aria-label="현재반">`)+
-    L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도 점수">${fmtSc(score(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
+    L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도량">${fmtSc(score(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
     L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름"'}>`)+
     L(3,'c',`<select data-f="sex" aria-label="성별">${opts([['','-'],['M','남'],['F','여']],s?v('sex'):sex)}</select>`)+
     L(4,'c lf',s?`<button class="jb${jf(s.lstg,s.lwk)}" data-jm="learn" data-jid="${s.id}" aria-label="${esc(s.name)} 학습${has(s.lwk)?' 주당 '+WK[+s.lwk]:''}">${has(s.lstg)?SG(+s.lstg):''}</button>`:'')+
@@ -407,7 +407,7 @@ function cells(s,sex){
 }
 function table(list,sex,title){
   return `<div><h3 class="${sex}">${title}<span>${list.length}명</span>${sortSeg('sort')}</h3><table class="grid"><colgroup><col style="width:2.6em"><col style="width:2.4em"><col style="width:4.4em"><col style="width:3em"><col style="width:3.1em"><col style="width:3.1em"><col style="width:2.5em"><col style="width:2.5em"><col style="width:2.5em"><col style="width:2.5em"><col><col style="width:30px"></colgroup>
-  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="ck" title="가정 연계 어려움"><small>가정</small><small>연계</small><small>어려움</small></th><th class="ck" title="관계 지원 필요"><small>관계</small><small>지원</small><small>필요</small></th><th class="ck" title="+1명으로 셈"><small>+1명</small></th><th class="ck" title="전출 예정"><small>전출</small><small>예정</small></th><th class="pch">분리·동반</th><th class="x"></th></tr></thead>
+  <thead><tr><th>학반</th><th>${S.set.sort==='score'?'지도량':'번호'}</th><th>이름</th><th>성별</th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="learn">학습<small>도레미파</small></button></th><th class="lf"><button class="thb" data-judge="${sex}" data-jm="life">생활<small>도레미파</small></button></th><th class="ck" title="가정 연계 어려움"><small>가정</small><small>연계</small><small>어려움</small></th><th class="ck" title="관계 지원 필요"><small>관계</small><small>지원</small><small>필요</small></th><th class="ck" title="+1명으로 셈"><small>+1명</small></th><th class="ck" title="전출 예정"><small>전출</small><small>예정</small></th><th class="pch">분리·동반</th><th class="x"></th></tr></thead>
   <tbody data-sex="${sex}">${list.map(s=>`<tr data-id="${s.id}">${cells(s)}<td class="x"><button class="x" data-del="${s.id}" aria-label="${esc(s.name)} 삭제">✕</button></td></tr>`).join('')}<tr class="newrow" data-new="1">${cells(null,sex)}<td class="x"></td></tr></tbody></table></div>`;
 }
 /* 도·레·미·파 배율 (0.8씩) */
@@ -418,7 +418,7 @@ const SCW=[.5,1.5,3.5,5.5],cw=(w,st)=>has(w)?SCW[+w]:has(st)?.5:0;
 const score=s=>{if(!s||s.out)return 0;const a=cw(s.lwk,s.lstg)*(has(s.lstg)?INT[+s.lstg]:1.6),b=cw(s.wk,s.stg)*(has(s.stg)?INT[+s.stg]:1.6)*1.5;return a+b+(s.home?5:0)};
 const fmtSc=x=>String(Math.round(x*10)/10);
 const byScore=L=>[...L].sort((a,b)=>(!!a.out-!!b.out)||score(b)-score(a)||num(a.cls)-num(b.cls)||num(a.no)-num(b.no));
-const sortSeg=k=>`<span class="seg sseg" role="group" aria-label="정렬"><button data-sort="${k}:no" class="${S.set[k]!=='score'?'on':''}">번호순</button><button data-sort="${k}:score" class="${S.set[k]==='score'?'on':''}">지도순</button></span>`;
+const sortSeg=k=>`<span class="seg sseg" role="group" aria-label="정렬"><button data-sort="${k}:no" class="${S.set[k]!=='score'?'on':''}">번호순</button><button data-sort="${k}:score" class="${S.set[k]==='score'?'on':''}">지도량순</button></span>`;
 const xm=s=>`<em class="xh${s.home?'':' no'}" title="가정 연계 어려움">가</em><em class="xr${s.rel?'':' no'}" title="관계 지원 필요">관</em><em class="xp${s.plus&&!s.out?'':' no'}" title="+1 처리">+1</em>`;
 const SG=i=>`<span class="sg sg${i}">${STG[i]}</span>`;
 const jf=(st,wk)=>has(wk)&&+wk>0?` jf h${+wk}${has(st)?' f'+st:''}`:'';

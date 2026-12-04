@@ -490,7 +490,7 @@ function optimize(){
   const free=units.map((_,i)=>i).filter(i=>units[i].fx<0);
   const prevs=[...new Set(st.map(s=>String(s.cls)))],P=prevs.length,pi=new Map(prevs.map((p,i)=>[p,i]));
   /* 남녀 비율은 가장 먼저 맞춰요: 남(1)·여(GF) 수에 큰 가중치를 주고, 목표에서 1명 넘게 벗어나면 크게 벌점 */
-  const GF=17+P,D=GF+1,W=new Float64Array(D);[10,40,5,3,2,5,6,3,2,6,1.5,6,1.2,6,3,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<GF;d++)W[d]=2;W[GF]=40;
+  const GF=17+P,D=GF+1,W=new Float64Array(D);[80,40,5,3,2,5,6,3,2,6,1.5,6,1.2,6,3,8,8].forEach((w,i)=>W[i]=w);for(let d=17;d<GF;d++)W[d]=2;W[GF]=40;
   const feat=st.map(s=>{if(s.out)return [[13,1]];const a=[[0,s.plus?2:1],[10,WKV[has(s.wk)?+s.wk:1]],[12,WKV[has(s.lwk)?+s.lwk:1]],[14,score(s)],[17+pi.get(String(s.cls)),1]];if(s.rel)a.push([15,1]);if(s.home)a.push([16,1]);
     if(s.sex==='M')a.push([1,1]);else a.push([GF,1]);if(has(s.lstg))a.push([2+(+s.lstg),1]);if(has(s.stg))a.push([6+(+s.stg),1]);if(has(s.wk)&&+s.wk===3)a.push([11,1]);return a});
   const tgt=new Float64Array(D);feat.forEach(a=>a.forEach(([d,v])=>tgt[d]+=v/k));
@@ -498,7 +498,7 @@ function optimize(){
   for(let r=0;r<4;r++){
     const cnt=new Float64Array(k*D),asg=new Int32Array(N).fill(-1),ua=new Int32Array(units.length),cc=new Float64Array(k);
     const addU=(u,c,sg)=>{for(const i of units[u].m){asg[i]=sg>0?c:-1;for(const [d,v] of feat[i])cnt[c*D+d]+=sg*v}if(sg>0)ua[u]=c};
-    const ccost=c=>{let s=0;const o=c*D;for(let d=0;d<D;d++){const x=cnt[o+d]-tgt[d];s+=W[d]*x*x}if(cnt[o+15]>.5&&cnt[o+9]<.5)s+=300;for(const g of [1,GF]){const e=Math.abs(cnt[o+g]-tgt[g])-1;if(e>0)s+=400*e}return s};
+    const ccost=c=>{let s=0;const o=c*D;for(let d=0;d<D;d++){const x=cnt[o+d]-tgt[d];s+=W[d]*x*x}if(cnt[o+15]>.5&&cnt[o+9]<.5)s+=300;/* 인원(0)이 가장 먼저, 그다음 남녀 */for(const [g,pw] of [[0,800],[1,400],[GF,400]]){const e=Math.abs(cnt[o+g]-tgt[g])-1;if(e>0)s+=pw*e}return s};
     const sepOf=ms=>{let s=0;for(const i of ms){for(const j of sepA[i])if(asg[j]>=0&&asg[j]===asg[i])s++;for(const j of softA[i])if(asg[j]>=0&&asg[j]===asg[i])s+=.03}return s};
     const ord=units.map((_,i)=>i).sort((a,b)=>(units[b].fx>=0)-(units[a].fx>=0)||units[b].m.length-units[a].m.length||Math.random()-.5);
     for(const u of ord){let c=units[u].fx;
@@ -551,7 +551,7 @@ function renderResult(){
   const row=(s,j)=>`<button class="ovs rs ${s.sex}${s.out?' out':''}${s.id===sel?' on':''}${bad.has(s.id)?' bad':''}" data-id="${s.id}" title="${esc(s.cls)}반 ${esc(s.no)}번"><span>${j+1}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u>${has(s.fix)?'<em class="fx">고정</em>':''}</u><small>${esc(s.cls)}</small></button>`;
   box.innerHTML=`<div class="ovg">${C.map((c,i)=>{const n=c.filter(s=>!s.out),m=n.filter(s=>s.sex==='M').length,o=c.length-n.length,pl=n.filter(s=>s.plus).length,can=sS&&S.asg[sel]!==i;
     const pv={};n.forEach(s=>pv[s.cls]=(pv[s.cls]||0)+1);
-    return `<section class="ovk"><header><b>${cname(i)}</b><span>${n.length}명${pl?`<em class="hp">+${pl}</em>`:''}${o?` +전출${o}`:''} · 남${m} 여${n.length-m}</span></header>${can?`<button class="mv" data-mv="${i}">${esc(sS.name)} 여기로</button>`:''}${sS&&S.asg[sel]===i?`<button class="mv fx" data-fix="1">${has(sS.fix)?'고정 풀기':esc(sS.name)+' 이 반에 고정'}</button>`:''}<div class="ovl">${c.map(row).join('')}</div>
+    return `<section class="ovk"><header><b>${cname(i)}</b><span>${n.length}명${pl?`<em class="hp">+${pl}</em>`:''} · 남${m} 여${n.length-m}${o?` · 전출 예정 ${o}`:''}</span></header>${can?`<button class="mv" data-mv="${i}">${esc(sS.name)} 여기로</button>`:''}${sS&&S.asg[sel]===i?`<button class="mv fx" data-fix="1">${has(sS.fix)?'고정 풀기':esc(sS.name)+' 이 반에 고정'}</button>`:''}<div class="ovl">${c.map(row).join('')}</div>
     <footer><b>예상 주당 지도량</b>${(()=>{const t=f=>Math.round(n.reduce((a,s)=>a+(has(s[f])?WKV[+s[f]]:0),0));return `<span class="pc">학습 <i>${t('lwk')}</i>회</span><span class="pc">생활 <i>${t('wk')}</i>회</span><span class="pc">지도량 <i>${Math.round(n.reduce((a,s)=>a+score(s),0))}</i>점</span>`})()}<b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)} <i>${pv[p]||0}</i></span>`).join('')}</footer></section>`}).join('')}</div>`;
 }
 

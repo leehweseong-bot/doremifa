@@ -396,7 +396,7 @@ function pairCell(s){const B=byId(),L=pairsOf(s.id).map(x=>({t:x.t,st:B[x.o]})).
 function cells(s,sex){
   const v=f=>s?s[f]:'';const L=(i,cls,inner)=>`<td data-l="${['학반','번호','이름','성별','학습','생활','분리·동반','+1','전출','가정','관계'][i]}"${cls?` class="${cls}"`:''}>${inner}</td>`;
   return L(0,'c',`<input data-f="cls" value="${esc(s?v('cls'):myCls())}" aria-label="현재반">`)+
-    L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도 점수">${Math.round(gscore(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
+    L(1,'c',S.set.sort==='score'?(s?`<span class="scv" title="${esc(s.no)}번 · 지도 점수">${fmtSc(gscore(s))}</span>`:''):`<input data-f="no" value="${esc(v('no'))}" aria-label="번호">`)+
     L(2,'c',`<input data-f="name" value="${esc(v('name'))}" aria-label="이름"${s?'':' placeholder="이름"'}>`)+
     L(3,'c',`<select data-f="sex" aria-label="성별">${opts([['','-'],['M','남'],['F','여']],s?v('sex'):sex)}</select>`)+
     L(4,'c lf',s?`<button class="jb${jf(s.lstg,s.lwk)}" data-jm="learn" data-jid="${s.id}" aria-label="${esc(s.name)} 학습${has(s.lwk)?' 주당 '+WK[+s.lwk]:''}">${has(s.lstg)?SG(+s.lstg):''}</button>`:'')+
@@ -557,7 +557,7 @@ function renderResult(){
   box.innerHTML=`<div class="ovg">${C.map((c,i)=>{const n=c.filter(s=>!s.out),m=n.filter(s=>s.sex==='M').length,o=c.length-n.length,pl=n.filter(s=>s.plus).length,can=sS&&S.asg[sel]!==i;
     const pv={};n.forEach(s=>pv[s.cls]=(pv[s.cls]||0)+1);
     return `<section class="ovk"><header><b>${cname(i)}</b><span>${n.length}명 · 남${m} 여${n.length-m}</span></header>${can?`<button class="mv" data-mv="${i}">${esc(sS.name)} 여기로</button>`:''}${sS&&S.asg[sel]===i?`<button class="mv fx" data-fix="1">${has(sS.fix)?'고정 풀기':esc(sS.name)+' 이 반에 고정'}</button>`:''}<div class="ovl">${c.map(row).join('')}</div>
-    <footer><div class="fl"><b>학습</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.lstg)&&+s.lstg===i).length}</i></span>`).join('')}</div><div class="fl"><b>생활</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.stg)&&+s.stg===i).length}</i></span>`).join('')}</div><div class="fl"><b>지도량</b><span class="pc"><i>${Math.round(n.reduce((a,s)=>a+gscore(s),0))}</i>점</span></div><div class="fl"><b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)} <i>${pv[p]||0}</i></span>`).join('')}</div></footer></section>`}).join('')}</div>`;
+    <footer><div class="fl"><b>학습</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.lstg)&&+s.lstg===i).length}</i></span>`).join('')}</div><div class="fl"><b>생활</b>${STG.map((g,i)=>`<span class="pc">${g} <i>${n.filter(s=>has(s.stg)&&+s.stg===i).length}</i></span>`).join('')}</div><div class="fl"><b>지도량</b><span class="pc"><i>${fmtSc(n.reduce((a,s)=>a+gscore(s),0))}</i>점</span></div><div class="fl"><b>이전 학반</b>${prevs.map(p=>`<span class="pc">${esc(p)} <i>${pv[p]||0}</i></span>`).join('')}</div></footer></section>`}).join('')}</div>`;
 }
 
 /* 엑셀 */
@@ -624,7 +624,7 @@ function renderOv(){
   $('#ovctl').innerHTML=sortSeg('ovsort')+`<div class="seg" id="ovtype"><button data-ovt="sep" class="${ovType==='sep'?'on':''}">분리</button><button data-ovt="tog" class="${ovType==='tog'?'on':''}">동반</button></div><span class="ovmsg">${sel?`<b>${esc(sel.cls)} ${esc(sel.name)}</b> — ${ovType==='sep'?'분리할':'동반할'} 학생을 누르세요.<button class="ovx" data-ovclear>선택 해제</button>`:'학생 두 명을 차례로 누르세요.'}</span>`;
   const bar='';
   const card=k=>{const L=sorted().filter(s=>String(s.cls)===k);return `<section class="ovk"><header><b>${esc(k||'반 없음')}</b><span>${L.length}명</span></header><div class="ovl">${L.map(s=>`<button class="ovs ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${esc(s.no)}</span><b>${esc(s.name)}</b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><u class="xu">${s.home?'<em class="xh">가</em>':''}${s.rel?'<em class="xr">관</em>':''}${s.plus&&!s.out?'<em class="xp">+1</em>':''}${marks(s.id)}</u></button>`).join('')}</div></section>`};
-  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도량 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${Math.round(gscore(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
+  const rank=(sx,t)=>{const L=byScore(S.stu.filter(s=>s.sex===sx));return `<section class="ovk rk"><header><b>${t}</b><span>${L.length}명 · 지도량 높은 순</span></header><div class="ovl">${L.map((s,j)=>`<div class="rkr"><button class="ovs rks ${s.sex}${s.out?' out':''}${s.id===ovSel?' on':''}${mine.has(s.id)?' '+mine.get(s.id):''}" data-ov="${s.id}"><span>${s.out?'-':j+1}</span><b>${esc(s.name)}<small>${esc(s.cls)}</small></b><i class="${jf(s.lstg,s.lwk)}">${has(s.lstg)?SG(+s.lstg):'·'}</i><i class="${jf(s.stg,s.wk)}">${has(s.stg)?SG(+s.stg):'·'}</i><em class="sc" title="지도 점수">${fmtSc(gscore(s))}</em>${xm(s)}<u>${marks(s.id)}</u></button><button class="edb" data-ed="${s.id}" aria-label="${esc(s.name)} 정보 수정">수정</button></div>`).join('')}</div></section>`};
   $('#ov').innerHTML=bar+(S.set.ovsort==='score'?`<div class="ovg rkg">${rank('M','남학생')}${rank('F','여학생')}</div>`:`<div class="ovg">${c.map(card).join('')}</div>`);
 }
 /* 학생 정보 수정 창 (준비 · 지도순) */
@@ -633,7 +633,7 @@ function edOpen(id){edId=id;$('#edlg').hidden=false;edRender()}
 function edClose(){$('#edlg').hidden=true;edId=null;renderOv()}
 function edRender(){
   const s=S.stu.find(x=>x.id===edId);if(!s)return edClose();
-  $('#edn').innerHTML=`${esc(s.name)}<small>${esc(s.cls)}${s.cls?'반 ':''}${esc(s.no)}${s.no?'번':''} · 지도 점수 <b>${Math.round(gscore(s))}</b></small>`;
+  $('#edn').innerHTML=`${esc(s.name)}<small>${esc(s.cls)}${s.cls?'반 ':''}${esc(s.no)}${s.no?'번':''} · 지도 점수 <b>${fmtSc(gscore(s))}</b></small>`;
   const st=f=>STG.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="eg sg${i}${String(s[f])===String(i)?' on':''}">${t}</button>`).join('');
   const wk=f=>WK.map((t,i)=>`<button data-ef="${f}" data-v="${i}" class="${String(s[f])===String(i)?'on':''}">${t}</button>`).join('');
   const tg=(k,t)=>`<button data-et="${k}" class="et ${k}${s[k]?' on':''}" aria-pressed="${!!s[k]}">${t}</button>`;
